@@ -38,6 +38,10 @@
     },
     "updates": {
       "url": "https://u.expo.dev/36ab0e0e-f333-4ccb-9f33-054135f989f3"
-    }
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-video"
+    ]
   }
 }

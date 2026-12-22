@@ -67,11 +67,20 @@ export default function Exercise(props) {
     })
     useFocusEffect(
         React.useCallback(() => {
-            playVideo.current = true
-            video.current.playAsync()
+            /*playVideo.current = true
+            video.current.playAsync()*/
+            if (video.current) {
+                console.log("test");
+                video.current.loadAsync();
+                video.current.playAsync();
+            }
             return () => {
-                playVideo.current = false
-                video.current.pauseAsync()
+                /*playVideo.current = false
+                video.current.pauseAsync()*/
+                if (video.current) {
+                    video.current.pauseAsync();
+                    video.current.unloadAsync();
+                }
             };
         }, [])
     );
@@ -85,7 +94,6 @@ export default function Exercise(props) {
                     style={styles.video}
                     ref={video}
                     resizeMode={Platform.OS == "ios" ? ResizeMode.CONTAIN : null} //either CONTAIN or COVER
-
                     source={{
                         uri:uri
                     }}
@@ -93,8 +101,8 @@ export default function Exercise(props) {
                     isLooping
                     onPlaybackStatusUpdate={status => setStatus(() => status)}
                     onLoad={() => shouldAnimate.current = false}
-
                 />
+                
             </GestureDetector>
         </GestureHandlerRootView>
 

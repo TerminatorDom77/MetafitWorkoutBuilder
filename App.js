@@ -233,7 +233,7 @@ function PushExc19({navigation }) {
 
 function PullExc1({ navigation }) {
     function onSwipeRight(gestureState) {
-        navigation.navigate("Pull Day", { screen: 'Standing Rows With Band' })
+        navigation.navigate("Pull Day", { screen: 'Flutter Kicks' })
     }
     return (
         <GestureRecognizer onSwipeRight={onSwipeRight} style={{ flex: 1 }}>
@@ -396,23 +396,31 @@ function PullExc20() {
     )
 }
 
-function PullExc21({ navigation }) {
+function PullExc21() {
+    return (
+        <View style={styles.exerciseRoot}>
+            <Exercise exerciseVid={require('./assets/PullExercises/cablepulldowns.mp4')} exercise="Cable Pull Downs" type="Pull" />
+        </View>
+    )
+}
+
+function PullExc22({navigation}) {
     function onSwipeLeft(gestureState) {
         navigation.navigate("Pull Day", { screen: "Seated Rows" })
     }
     return (
-        <GestureRecognizer onSwipeLeft={onSwipeLeft} style={{ flex: 1 }}>
+        <GestureRecognizer onSwipeLeft={onSwipeLeft} style={{flex: 1}}>
             <View style={styles.exerciseRoot}>
-                <Exercise exerciseVid={require('./assets/PullExercises/cablepulldowns.mp4')} exercise="Cable Pull Downs" type="Pull" />
+                <Exercise exerciseVid={require('./assets/LegExercises/flutterkicks.mp4')} exercise="Flutter Kicks" type="Leg" />
             </View>
         </GestureRecognizer>
+
     )
 }
 
 function LegExc1({navigation }) {
-
     function onSwipeRight(gestureState) {
-        navigation.navigate("Leg Day", { screen: 'Flutter Kicks' })
+        navigation.navigate("Leg Day", { screen: 'Walking Lunges' })
     }
     return (
         <GestureRecognizer onSwipeRight={onSwipeRight} style={{flex:1 }}>
@@ -529,33 +537,24 @@ function LegExc14() {
 function LegExc15() {
     return (
         <View style={styles.exerciseRoot}>
-            <Exercise exerciseVid={require('./assets/LegExercises/legabductions.mp4')} exercise="Leg Abductions" type="Leg" />
+            <Exercise exerciseVid={require('./assets/LegExercises/legabductions.mp4')} exercise="Leg Adductions" type="Leg" />
         </View>
     )
 }
 
-function LegExc16() {
-    return (
-        <View style={styles.exerciseRoot}>
-            <Exercise exerciseVid={require('./assets/LegExercises/walkinglunges.mp4')} exercise="Walking Lunges" type="Leg" />
-        </View>
-    )
-}
-
-function LegExc17({navigation }) {
+function LegExc16({navigation}) {
     function onSwipeLeft(gestureState) {
         navigation.navigate("Leg Day", { screen: 'Goblet Squats' })
     }
+    
     return (
         <GestureRecognizer onSwipeLeft={onSwipeLeft} style={{flex: 1}}>
             <View style={styles.exerciseRoot}>
-                <Exercise exerciseVid={require('./assets/LegExercises/flutterkicks.mp4')} exercise="Flutter Kicks" type="Leg" />
+                <Exercise exerciseVid={require('./assets/LegExercises/walkinglunges.mp4')} exercise="Walking Lunges" type="Leg" />
             </View>
         </GestureRecognizer>
-
     )
 }
-
 
 function MyExercisesPage({ navigation }) {
     const [state, setState] = useState(myExercises)
@@ -758,6 +757,7 @@ export default function App() {
                             <PullDay.Screen name="Standing Rows Cable Tower" component={PullExc19} />
                             <PullDay.Screen name="Standing Rows With Band" component={PullExc20} />
                             <PullDay.Screen name="Cable Pull Downs" component={PullExc21} />
+                            <PullDay.Screen name="Flutter Kicks" component={PullExc22} />
                         </PullDay.Navigator>
                     )}
                 </Tab.Screen>
@@ -778,9 +778,8 @@ export default function App() {
                             <LegDay.Screen name="Banded Hamstring Curls" component={LegExc12} />
                             <LegDay.Screen name="Hacksquat With Landmine" component={LegExc13} />
                             <LegDay.Screen name="Leg Extension" component={LegExc14} />
-                            <LegDay.Screen name="Leg Abductions" component={LegExc15} />
+                            <LegDay.Screen name="Leg Adductions" component={LegExc15} />
                             <LegDay.Screen name="Walking Lunges" component={LegExc16} />
-                            <LegDay.Screen name="Flutter Kicks" component={LegExc17} />
                         </LegDay.Navigator>
                     )}
                 </Tab.Screen>
